@@ -1,0 +1,344 @@
+# Sixar — Project Roadmap
+
+## 1. Product Vision
+
+Sixar is an open-source, modular, multi-tenant platform that combines three major capabilities:
+
+1. **Marketplace:** A shared platform where customers can discover, search, and explore businesses and their services.
+2. **Business Management Platform:** A workspace where businesses manage their profiles, services, modules, and operations.
+3. **Customer Relationship Platform (CRM):** A centralized customer identity and interaction system that connects customers with multiple businesses.
+
+Sixar aims to provide a unified ecosystem in which businesses manage their operations while customers discover businesses and maintain their interactions through a central platform identity.
+
+## 2. Project Principles
+
+- Every development phase must have a clear and verifiable deliverable.
+- Avoid implementing features before they are required.
+- Keep domain logic independent of infrastructure and user interfaces.
+- PostgreSQL is the primary database.
+- Critical data integrity rules must be enforced at the database level when applicable.
+- Platform-wide data must be separated from tenant-specific data.
+- Multi-tenant isolation is a fundamental architectural requirement.
+- Modularity must improve maintainability rather than introduce unnecessary complexity.
+- Every completed feature must have appropriate tests and acceptance criteria.
+- The initial market is Iran, but the architecture must support future international expansion.
+
+## 3. Development Phases
+
+### Phase 0 — Planning and Architecture
+
+**Status:** In Progress
+
+**Objective:** Establish a clear product scope, development strategy, and architectural foundation.
+
+Scope:
+- Define the product vision.
+- Define the development roadmap.
+- Identify the initial MVP scope.
+- Document architectural principles.
+- Record important architectural decisions.
+- Establish development and completion criteria.
+
+Deliverables:
+- `PROJECT_ROADMAP.md`
+- `ARCHITECTURE_DECISIONS.md`
+- An agreed MVP scope.
+- An agreed initial development plan.
+
+Acceptance criteria:
+- The project vision and boundaries are documented.
+- Development phases have clear objectives and deliverables.
+- Major architectural decisions are documented.
+- The next implementation phase is clearly defined.
+
+### Phase 1 — Core Domain
+
+**Status:** Planned
+
+**Objective:** Build the fundamental domain models and business rules.
+
+Scope:
+- User
+- Business
+- BusinessCategory
+- BusinessType
+- BusinessTypeSuggestion
+- Domain exceptions
+- Domain validation
+- Entity identifiers and activation states
+- Business and BusinessType relationship
+
+Important rules:
+- Business categories and types are managed by the platform.
+- Business managers can only select approved business types.
+- Business type suggestions must be reviewed before becoming official types.
+- Changing an approved business type requires a review process.
+- Deactivated categories and types must not invalidate historical business records.
+- A business must reference a valid BusinessType.
+
+Deliverable:
+
+A tested and infrastructure-independent core domain.
+
+Acceptance criteria:
+- Required domain models are implemented.
+- Domain validation rules are enforced.
+- Relationships and lifecycle rules are defined.
+- Unit tests cover valid and invalid domain behavior.
+- No database or API dependency is required by the domain models.
+
+### Phase 2 — Data Persistence
+
+**Status:** Planned
+
+**Objective:** Persist domain data reliably.
+
+Scope:
+- PostgreSQL integration
+- Database schema design
+- Database migrations
+- Essential repositories
+- Primary and foreign key constraints
+- Unique constraints
+- Transactions
+- Persistence error handling
+
+Deliverable:
+
+Core domain entities can be stored, retrieved, and managed through PostgreSQL.
+
+Acceptance criteria:
+- Database schema matches the domain requirements.
+- Unique constraints are enforced by PostgreSQL.
+- Referential integrity is maintained.
+- Database migrations are reproducible.
+- Persistence operations are tested.
+
+### Phase 3 — Identity, Authentication, and Membership
+
+**Status:** Planned
+
+**Objective:** Establish user identity and access management.
+
+Scope:
+- Centralized user identity
+- Registration and login
+- Authentication
+- Session or token management
+- BusinessMembership
+- Roles and permissions
+- Multiple business memberships per user
+
+Deliverable:
+
+Users can authenticate and participate in multiple businesses with appropriate roles and permissions.
+
+### Phase 4 — Business Management
+
+**Status:** Planned
+
+**Objective:** Enable businesses to manage their profiles and operations.
+
+Scope:
+- Business creation and management
+- Business profiles
+- Contact information and addresses
+- Service areas and geographic coverage
+- Products and services
+- Business activation and status management
+- Business-specific settings
+
+Deliverable:
+
+Business managers can create and manage their businesses and their offerings.
+
+### Phase 5 — Modular Business System
+
+**Status:** Planned
+
+**Objective:** Provide configurable capabilities based on business requirements.
+
+Scope:
+- Platform-defined modules
+- Default modules based on BusinessType
+- Additional module activation
+- Module compatibility validation
+- Conflict detection
+- Module configuration
+- Module requests
+
+Deliverable:
+
+Each business can use a compatible set of modules appropriate to its operations.
+
+### Phase 6 — Marketplace
+
+**Status:** Planned
+
+**Objective:** Enable customers to discover businesses and services.
+
+Scope:
+- Public business listings
+- Search and filtering
+- Business categories and types
+- Service discovery
+- Location-based discovery
+- Matching customers with businesses whose service areas cover their locations
+- Direct business links
+
+Deliverable:
+
+Customers can discover relevant businesses based on their needs and location.
+
+### Phase 7 — Customer Relationship Management
+
+**Status:** Planned
+
+**Objective:** Manage customer interactions across businesses.
+
+Scope:
+- Centralized customer identity
+- Interaction history
+- Customer requests
+- Notifications and communications
+- Business-specific customer relationships
+- Service history
+- Optional loyalty capabilities
+
+Deliverable:
+
+Customers and businesses can manage their interactions through a unified platform.
+
+### Phase 8 — Business Workflows and Operations
+
+**Status:** Planned
+
+**Objective:** Support real service delivery workflows.
+
+Scope:
+- Service requests and orders
+- Request lifecycle management
+- Scheduling and reservations where applicable
+- Service fulfillment tracking
+- Operational notifications
+- Business-specific workflows
+
+Deliverable:
+
+Customers can request, receive, and track real services through Sixar.
+
+### Phase 9 — Payments and Monetization
+
+**Status:** Planned
+
+**Objective:** Introduce financial operations and platform monetization.
+
+Scope:
+- Payment integration
+- Payment providers suitable for the target market
+- Transaction management
+- Payment verification and refunds
+- Platform pricing
+- Paid features and subscriptions
+- Business settlements where applicable
+
+Deliverable:
+
+Secure and traceable financial transactions.
+
+### Phase 10 — Production Readiness and Scalability
+
+**Status:** Planned
+
+**Objective:** Prepare Sixar for reliable production deployment and growth.
+
+Scope:
+- Security review
+- Tenant isolation verification
+- Logging and monitoring
+- Backup and recovery
+- Performance optimization
+- Integration and load testing
+- Deployment automation
+- CI/CD
+- Operational documentation
+
+Deliverable:
+
+A deployable, maintainable, and production-ready platform.
+
+## 4. Cross-Phase Requirements
+
+The following requirements must be considered throughout development:
+
+- Persian and English localization.
+- User-level language preferences.
+- Persian calendar support in localized interfaces.
+- Configurable time zones and date formats.
+- Support for the target market's phone number formats.
+- Configurable currencies and monetary units.
+- Geographic data suitable for Iran and future international markets.
+- Secure multi-tenant data isolation.
+- Data minimization and privacy-aware location handling.
+- Separation of platform-managed and business-managed data.
+
+## 5. MVP Scope
+
+The first usable release must demonstrate a complete and practical business workflow.
+
+Initial MVP workflow:
+
+1. A business manager registers.
+2. The manager creates a business.
+3. The manager selects an approved business type.
+4. The manager configures the business profile and services.
+5. The business becomes discoverable in the Marketplace.
+6. A customer discovers the business.
+7. The customer submits a service request.
+8. The business receives and manages the request.
+
+Advanced loyalty systems, complex analytics, extensive automation, and numerous specialized modules are not part of the initial MVP unless validated by actual product requirements.
+
+## 6. Progress Management
+
+Each phase must track:
+
+- Objectives
+- Scope
+- Architectural decisions
+- Implementation tasks
+- Acceptance criteria
+- Tests
+- Deliverables
+- Current status
+
+Allowed statuses:
+
+- Planned
+- In Progress
+- Blocked
+- Completed
+
+A phase is not considered complete merely because its code has been written. Its deliverables must be implemented, tested, and documented.
+
+## 7. Current Project Status
+
+The following groundwork already exists:
+
+- User domain model
+- Business domain model
+- Basic domain validation
+- Domain exceptions
+- Basic localization support
+- Python package structure
+- Initial automated tests
+
+Current phase: **Phase 0 — Planning and Architecture**
+
+Next phase: **Phase 1 — Core Domain**
+
+The first implementation task in Phase 1 is BusinessCategory, followed by BusinessType and the required domain relationships.
+
+---
+
+**Sixar — One Platform, Multiple Businesses, Connected Customers.**
