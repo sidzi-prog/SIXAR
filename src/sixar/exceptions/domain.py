@@ -25,13 +25,25 @@ class InvalidBusinessTypeError(DomainError):
         return "invalid_business_type"
 
 
-class InvalidUserNameError(DomainError):
+class InvalidFirstNameError(DomainError):
     @classmethod
     def get_code(cls):
-        return "invalid_user_name"
+        return "invalid_first_name"
+
+
+class InvalidLastNameError(DomainError):
+    @classmethod
+    def get_code(cls):
+        return "invalid_last_name"
 
 
 class InvalidUserLanguageError(DomainError):
     @classmethod
     def get_code(cls):
         return "invalid_user_language"
+
+
+class InvalidPhoneNumberError(DomainError):
+    @classmethod
+    def get_code(cls):
+        return "invalid_phone_number"

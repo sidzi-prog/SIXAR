@@ -1,17 +1,24 @@
 import uuid
 
-from sixar.exceptions.domain import InvalidUserLanguageError, InvalidUserNameError
+from sixar.exceptions.domain import (
+    InvalidFirstNameError,
+    InvalidLastNameError,
+    InvalidUserLanguageError,
+)
 
 
 class User:
-    def __init__(self, full_name, language):
-        if not isinstance(full_name, str) or not full_name.strip():
-            raise InvalidUserNameError
-
+    def __init__(self, first_name,last_name,phone_number, language):
+        if not isinstance(first_name, str) or not first_name.strip():
+            raise InvalidFirstNameError
+        if  not isinstance(last_name,str) or not last_name.strip():
+            raise InvalidLastNameError
         if language not in ("fa", "en"):
             raise InvalidUserLanguageError
 
-        self.full_name = full_name.strip()
+        self.first_name = first_name.strip()
+        self.last_name = last_name.strip()
+        self.phone_number = phone_number
         self.id = str(uuid.uuid4())
         self.is_active = True
         self.language = language

@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "A modular multi-tenant marketplace, business management, and customer relationship platform"
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = ["phonenumbers>=9.0.0"]
 
 [project.optional-dependencies]
 dev = [

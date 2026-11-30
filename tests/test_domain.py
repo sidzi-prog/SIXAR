@@ -4,8 +4,9 @@ from sixar.exceptions.domain import (
     DomainError,
     InvalidBusinessNameError,
     InvalidBusinessTypeError,
+    InvalidFirstNameError,
+    InvalidLastNameError,
     InvalidUserLanguageError,
-    InvalidUserNameError,
 )
 
 
@@ -27,14 +28,21 @@ def test_invalid_business_type_error_code_from_instance():
     assert error.get_code() == "invalid_business_type"
 
 
-def test_invalid_user_name_error_code():
-    assert InvalidUserNameError.get_code() == "invalid_user_name"
+def test_invalid_first_name_error_code():
+    assert InvalidFirstNameError.get_code() == "invalid_first_name"
+
+def test_invalid_last_name_error_code():
+    assert InvalidLastNameError.get_code() == "invalid_last_name"
 
 
-def test_invalid_user_name_error_code_from_instance():
-    error = InvalidUserNameError()
-    assert error.get_code() == "invalid_user_name"
+def test_invalid_first_name_error_code_from_instance():
+    error = InvalidFirstNameError()
+    assert error.get_code() == "invalid_first_name"
 
+
+def test_invalid_last_name_error_code_from_instance():
+    error = InvalidLastNameError()
+    assert error.get_code() == "invalid_last_name"
 
 def test_invalid_user_language_error_code():
     assert InvalidUserLanguageError.get_code() == "invalid_user_language"
@@ -48,10 +56,11 @@ def test_invalid_user_language_error_code_from_instance():
 def test_error_codes_are_unique():
     error1 = InvalidBusinessNameError.get_code()
     error2 = InvalidBusinessTypeError.get_code()
-    error3 = InvalidUserNameError.get_code()
+    error3 = InvalidFirstNameError.get_code()
     error4 = InvalidUserLanguageError.get_code()
-    error_codes = {error1, error2, error3, error4}
-    assert len(error_codes) == 4
+    error5= InvalidLastNameError.get_code()
+    error_codes = {error1, error2, error3, error4, error5}
+    assert len(error_codes) == 5
 
 
 def test_abstract_domain_error_class():
@@ -63,23 +72,25 @@ def test_subclass_from_domain_error():
     assert issubclass(InvalidUserLanguageError, DomainError)
     assert issubclass(InvalidBusinessNameError, DomainError)
     assert issubclass(InvalidBusinessTypeError, DomainError)
-    assert issubclass(InvalidUserNameError, DomainError)
+    assert issubclass(InvalidFirstNameError, DomainError)
+    assert issubclass(InvalidLastNameError, DomainError)
 
 
 def test_domain_error_is_exception():
-    assert issubclass(InvalidUserNameError, Exception)
+    assert issubclass(InvalidFirstNameError, Exception)
+    assert issubclass(InvalidLastNameError, Exception)
     assert issubclass(InvalidUserLanguageError, Exception)
     assert issubclass(InvalidBusinessTypeError, Exception)
     assert issubclass(InvalidBusinessNameError, Exception)
 
 
 def test_exception_can_be_raised_and_caught():
-    with pytest.raises(InvalidUserNameError):
-        raise InvalidUserNameError()
+    with pytest.raises(InvalidFirstNameError):
+        raise InvalidFirstNameError()
 
 
 def test_domain_error_preserves_message():
-    error = InvalidUserNameError("Invalid user name")
+    error = InvalidLastNameError("Invalid last name")
 
-    assert str(error) == "Invalid user name"
-    assert error.args == ("Invalid user name",)
+    assert str(error) == "Invalid last name"
+    assert error.args == ("Invalid last name",)

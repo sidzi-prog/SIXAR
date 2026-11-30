@@ -12,9 +12,11 @@ Sixar is a modular, multi-tenant platform combining:
 
 - Marketplace
 - Business Management Platform
-- Customer Relationship Platform
+- Customer Relationship Platform (CRM)
 
 The platform must support both public business discovery and direct access to individual business environments.
+
+The Marketplace must support both customer-initiated discovery and customer-initiated requests for goods and services.
 
 ## ADR-002: Multi-Tenant Architecture
 
@@ -157,6 +159,57 @@ Future infrastructure and features must not be implemented prematurely.
 Each phase must have explicit acceptance criteria and appropriate tests.
 
 The MVP must prioritize a complete, usable business workflow over a large collection of unfinished features.
+
+## ADR-013: Customer-Initiated Requests and Reverse Marketplace
+
+**Status:** Accepted
+
+Sixar's Marketplace must support a customer-initiated request and offer workflow in addition to traditional business discovery.
+
+Customers must be able to publish requests for both goods and services.
+
+Relevant and eligible businesses may receive matching requests and submit offers.
+
+Customers must be able to compare received offers and select one according to their requirements.
+
+Request distribution must be targeted rather than broadcast indiscriminately to all businesses.
+
+Eligibility and matching should consider relevant factors such as:
+
+- Business type and category
+- Requested goods or services
+- Business service area or geographic coverage
+- Business eligibility and operational status
+- Request-specific requirements
+
+The design must support future expansion of matching criteria without coupling the core domain to a particular notification or delivery provider.
+
+Customer identity and precise location must be protected throughout the request and offer process.
+
+## ADR-014: Request and Offer Lifecycle
+
+**Status:** Accepted
+
+Customer requests and business offers must have explicit and controlled lifecycle states.
+
+The lifecycle must support, as applicable:
+
+- Request publication
+- Request expiration
+- Request cancellation
+- Business offer submission
+- Offer withdrawal or expiration
+- Customer offer comparison
+- Offer selection
+- Request closure
+
+The platform must preserve the history of relevant state transitions.
+
+An offer selected by a customer must retain its agreed terms. A business must not be able to unilaterally change the selected offer's essential conditions.
+
+The detailed state model, transition rules, and validation requirements must be defined during the relevant domain and workflow implementation phases.
+
+Request expiration, repeated-request controls, and anti-spam measures must be considered when implementing the workflow.
 
 ---
 

@@ -2,13 +2,18 @@
 
 ## 1. Product Vision
 
-Sixar is an open-source, modular, multi-tenant platform that combines three major capabilities:
+Sixar is an open-source, modular, multi-tenant platform combining three major capabilities:
 
-1. **Marketplace:** A shared platform where customers can discover, search, and explore businesses and their services.
-2. **Business Management Platform:** A workspace where businesses manage their profiles, services, modules, and operations.
+1. **Marketplace:** A shared platform where customers can discover businesses, explore products and services, and publish requests for goods or services.
+2. **Business Management Platform:** A workspace where businesses manage their profiles, products, services, modules, and operations.
 3. **Customer Relationship Platform (CRM):** A centralized customer identity and interaction system that connects customers with multiple businesses.
 
-Sixar aims to provide a unified ecosystem in which businesses manage their operations while customers discover businesses and maintain their interactions through a central platform identity.
+Sixar aims to provide a unified ecosystem in which businesses manage their operations while customers discover businesses, publish their needs, receive offers, and maintain their interactions through a central platform identity.
+
+The Marketplace supports two complementary workflows:
+
+- **Traditional Marketplace:** Customers discover businesses, products, and services.
+- **Reverse Marketplace:** Customers publish requests for goods or services, relevant businesses submit offers, and customers compare and select an offer.
 
 ## 2. Project Principles
 
@@ -22,16 +27,19 @@ Sixar aims to provide a unified ecosystem in which businesses manage their opera
 - Modularity must improve maintainability rather than introduce unnecessary complexity.
 - Every completed feature must have appropriate tests and acceptance criteria.
 - The initial market is Iran, but the architecture must support future international expansion.
+- Customer requests must be distributed only to relevant and eligible businesses.
+- Customer privacy and data minimization must be considered throughout the platform.
 
 ## 3. Development Phases
 
 ### Phase 0 — Planning and Architecture
 
-**Status:** In Progress
+**Status:** Completed
 
 **Objective:** Establish a clear product scope, development strategy, and architectural foundation.
 
 Scope:
+
 - Define the product vision.
 - Define the development roadmap.
 - Identify the initial MVP scope.
@@ -40,12 +48,14 @@ Scope:
 - Establish development and completion criteria.
 
 Deliverables:
+
 - `PROJECT_ROADMAP.md`
 - `ARCHITECTURE_DECISIONS.md`
 - An agreed MVP scope.
 - An agreed initial development plan.
 
 Acceptance criteria:
+
 - The project vision and boundaries are documented.
 - Development phases have clear objectives and deliverables.
 - Major architectural decisions are documented.
@@ -53,11 +63,12 @@ Acceptance criteria:
 
 ### Phase 1 — Core Domain
 
-**Status:** Planned
+**Status:** In Progress
 
 **Objective:** Build the fundamental domain models and business rules.
 
 Scope:
+
 - User
 - Business
 - BusinessCategory
@@ -66,21 +77,24 @@ Scope:
 - Domain exceptions
 - Domain validation
 - Entity identifiers and activation states
-- Business and BusinessType relationship
+- Business and BusinessType relationships
 
 Important rules:
+
 - Business categories and types are managed by the platform.
 - Business managers can only select approved business types.
 - Business type suggestions must be reviewed before becoming official types.
 - Changing an approved business type requires a review process.
 - Deactivated categories and types must not invalidate historical business records.
 - A business must reference a valid BusinessType.
+- User identity must remain independent of business membership and authorization.
 
 Deliverable:
 
 A tested and infrastructure-independent core domain.
 
 Acceptance criteria:
+
 - Required domain models are implemented.
 - Domain validation rules are enforced.
 - Relationships and lifecycle rules are defined.
@@ -94,6 +108,7 @@ Acceptance criteria:
 **Objective:** Persist domain data reliably.
 
 Scope:
+
 - PostgreSQL integration
 - Database schema design
 - Database migrations
@@ -108,6 +123,7 @@ Deliverable:
 Core domain entities can be stored, retrieved, and managed through PostgreSQL.
 
 Acceptance criteria:
+
 - Database schema matches the domain requirements.
 - Unique constraints are enforced by PostgreSQL.
 - Referential integrity is maintained.
@@ -121,9 +137,12 @@ Acceptance criteria:
 **Objective:** Establish user identity and access management.
 
 Scope:
+
 - Centralized user identity
 - Registration and login
-- Authentication
+- Phone verification and OTP workflows
+- Optional email verification
+- Password-based authentication
 - Session or token management
 - BusinessMembership
 - Roles and permissions
@@ -140,6 +159,7 @@ Users can authenticate and participate in multiple businesses with appropriate r
 **Objective:** Enable businesses to manage their profiles and operations.
 
 Scope:
+
 - Business creation and management
 - Business profiles
 - Contact information and addresses
@@ -159,6 +179,7 @@ Business managers can create and manage their businesses and their offerings.
 **Objective:** Provide configurable capabilities based on business requirements.
 
 Scope:
+
 - Platform-defined modules
 - Default modules based on BusinessType
 - Additional module activation
@@ -175,20 +196,43 @@ Each business can use a compatible set of modules appropriate to its operations.
 
 **Status:** Planned
 
-**Objective:** Enable customers to discover businesses and services.
+**Objective:** Enable customers to discover businesses and exchange offers with relevant businesses.
 
 Scope:
+
+**Traditional Marketplace:**
+
 - Public business listings
 - Search and filtering
 - Business categories and types
-- Service discovery
+- Product and service discovery
 - Location-based discovery
 - Matching customers with businesses whose service areas cover their locations
 - Direct business links
 
+**Reverse Marketplace:**
+
+- Customer requests for goods and services
+- Request publication and management
+- Matching requests with relevant businesses
+- Eligibility and geographic coverage checks
+- Targeted request distribution
+- Business offer submission
+- Offer comparison
+- Customer offer selection
+
 Deliverable:
 
-Customers can discover relevant businesses based on their needs and location.
+Customers can discover relevant businesses and publish requests that eligible businesses can respond to with offers.
+
+Acceptance criteria:
+
+- Customers can discover businesses and their offerings.
+- Customers can publish requests for goods and services.
+- Requests are matched with relevant eligible businesses.
+- Businesses can submit offers against matching requests.
+- Customers can compare and select offers.
+- Customer privacy is maintained throughout the process.
 
 ### Phase 7 — Customer Relationship Management
 
@@ -197,9 +241,10 @@ Customers can discover relevant businesses based on their needs and location.
 **Objective:** Manage customer interactions across businesses.
 
 Scope:
+
 - Centralized customer identity
 - Interaction history
-- Customer requests
+- Customer request history
 - Notifications and communications
 - Business-specific customer relationships
 - Service history
@@ -213,19 +258,24 @@ Customers and businesses can manage their interactions through a unified platfor
 
 **Status:** Planned
 
-**Objective:** Support real service delivery workflows.
+**Objective:** Support real service delivery and transaction workflows.
 
 Scope:
+
 - Service requests and orders
 - Request lifecycle management
+- Business offer lifecycle management
+- Offer selection and confirmation
 - Scheduling and reservations where applicable
 - Service fulfillment tracking
 - Operational notifications
 - Business-specific workflows
+- Request and offer expiration
+- Cancellation and closure rules
 
 Deliverable:
 
-Customers can request, receive, and track real services through Sixar.
+Customers and businesses can manage requests, offers, and service fulfillment through controlled workflows.
 
 ### Phase 9 — Payments and Monetization
 
@@ -234,6 +284,7 @@ Customers can request, receive, and track real services through Sixar.
 **Objective:** Introduce financial operations and platform monetization.
 
 Scope:
+
 - Payment integration
 - Payment providers suitable for the target market
 - Transaction management
@@ -253,6 +304,7 @@ Secure and traceable financial transactions.
 **Objective:** Prepare Sixar for reliable production deployment and growth.
 
 Scope:
+
 - Security review
 - Tenant isolation verification
 - Logging and monitoring
@@ -281,21 +333,41 @@ The following requirements must be considered throughout development:
 - Secure multi-tenant data isolation.
 - Data minimization and privacy-aware location handling.
 - Separation of platform-managed and business-managed data.
+- Secure handling of customer requests and business offers.
+- Targeted notifications and communication.
+- Traceable request and offer state transitions.
 
 ## 5. MVP Scope
 
-The first usable release must demonstrate a complete and practical business workflow.
+The first usable release must demonstrate complete and practical business and customer workflows.
 
-Initial MVP workflow:
+Initial MVP workflows:
+
+**Business workflow:**
 
 1. A business manager registers.
 2. The manager creates a business.
 3. The manager selects an approved business type.
 4. The manager configures the business profile and services.
 5. The business becomes discoverable in the Marketplace.
-6. A customer discovers the business.
-7. The customer submits a service request.
-8. The business receives and manages the request.
+6. The business receives and manages customer requests.
+
+**Customer discovery workflow:**
+
+1. A customer discovers a business.
+2. The customer explores its products or services.
+3. The customer submits a service request.
+4. The business receives and manages the request.
+
+**Reverse Marketplace workflow:**
+
+1. A customer publishes a request for a good or service.
+2. Sixar identifies relevant and eligible businesses.
+3. Matching businesses receive request notifications.
+4. Businesses submit offers.
+5. The customer compares available offers.
+6. The customer selects an offer.
+7. The request proceeds through its defined fulfillment workflow.
 
 Advanced loyalty systems, complex analytics, extensive automation, and numerous specialized modules are not part of the initial MVP unless validated by actual product requirements.
 
@@ -323,21 +395,32 @@ A phase is not considered complete merely because its code has been written. Its
 
 ## 7. Current Project Status
 
-The following groundwork already exists:
+The planning and architecture groundwork has been completed.
 
-- User domain model
-- Business domain model
+Existing groundwork includes:
+
+- Initial User domain model
+- Initial Business domain model
 - Basic domain validation
 - Domain exceptions
 - Basic localization support
 - Python package structure
 - Initial automated tests
 
-Current phase: **Phase 0 — Planning and Architecture**
+Current phase: **Phase 1 — Core Domain**
 
-Next phase: **Phase 1 — Core Domain**
+Current focus: Completing the User domain model and its validation rules.
 
-The first implementation task in Phase 1 is BusinessCategory, followed by BusinessType and the required domain relationships.
+Planned Phase 1 sequence:
+
+1. Complete User and its validation requirements.
+2. Implement BusinessCategory.
+3. Implement BusinessType.
+4. Implement BusinessTypeSuggestion.
+5. Integrate Business with the relevant category and type relationships.
+6. Complete domain-level tests and acceptance criteria.
+
+Database persistence, authentication infrastructure, notification delivery, and application interfaces will be implemented in their designated future phases.
 
 ---
 

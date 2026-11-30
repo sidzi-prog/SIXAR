@@ -1,147 +1,151 @@
-# Sixar
+# SIXAR
 
-**A Modular Multi-Tenant Marketplace, Business Management, and Customer Relationship Platform**
+**SIXAR** is an Iran-first, modular, multi-tenant platform that brings together a marketplace, business management, and customer relationship capabilities in one unified ecosystem.
 
-Sixar is an open-source Python project designed to provide a shared foundation for a multi-tenant platform that connects businesses and customers through a modular architecture.
+The platform connects customers and businesses through a shared identity system, enabling customers to discover businesses, products, and services, while allowing businesses to manage their profiles, operations, and customer interactions.
 
-Sixar combines three complementary capabilities:
+SIXAR is designed to support both traditional marketplace experiences and customer-initiated requests, creating a two-sided environment where businesses can offer products and services and customers can actively request what they need.
 
-- **Marketplace:** A shared environment where customers can discover businesses and their services.
-- **Business Management:** A modular platform that enables businesses to manage their profiles, services, and operations.
-- **Customer Relationship Management:** A centralized customer experience for managing interactions, requests, notifications, and relationships across businesses.
+## Overview
 
-The project is being developed with a focus on clean architecture, extensibility, maintainability, and long-term scalability.
+SIXAR is built around three complementary capabilities:
 
----
+- **Marketplace:** Customers can discover businesses, products, and services through a unified marketplace.
+- **Business Management:** Businesses can establish their presence, manage their information, and progressively use business-specific modules.
+- **Customer Relationship Platform:** A centralized customer identity and interaction history enables consistent communication and engagement across businesses.
+
+The platform follows a modular and multi-tenant architecture, allowing multiple businesses to operate independently while sharing the same platform infrastructure.
 
 ## Core Concepts
 
-### Multi-Tenancy
+### 1. Traditional Marketplace
 
-Each business operates within its own logical environment. Business-specific data and operations are designed to remain isolated from other tenants.
+Customers can explore the marketplace to find businesses, products, and services.
 
-### Centralized User Identity
+Planned capabilities include:
 
-A user has a platform-level identity and can interact with multiple businesses without requiring a separate platform account for each one.
+- Business discovery and search.
+- Product and service discovery.
+- Location-based discovery.
+- Public business profiles.
+- Access to business-specific environments.
 
-Business-specific roles and memberships are separate concepts from the user's global identity.
+### 2. Reverse Marketplace
 
-### Modular Architecture
+SIXAR also supports a customer-initiated marketplace model.
 
-Business functionality is organized into modules.
+Instead of only searching for existing offers, customers can publish requests describing the products or services they need.
 
-Default modules are determined by the business type. Additional modules can be requested and enabled after compatibility and conflict validation.
+The platform can then:
 
-### Business Categories and Types
+- Match requests with relevant and eligible businesses.
+- Notify only businesses that meet the request's targeting criteria.
+- Allow businesses to submit offers.
+- Enable customers to compare offers and select their preferred option.
 
-Business categories and types are managed by the platform.
+The reverse marketplace is designed from the outset to support both goods and services.
 
-- Each business type belongs to one business category.
-- Platform administrators manage the official categories and types.
-- Business owners select from the approved list.
-- Users can suggest new business types for platform review.
-- Changing an existing business's type requires a review process.
+### 3. Business Management
 
-### Localization
+Each business operates within its own environment.
 
-Sixar is designed to support Persian and English from the beginning.
+Planned capabilities include:
 
-- Supported languages: `fa` and `en`
-- Platform-managed interface text is localized.
-- User language preference determines the language of the interface.
-- User-generated content does not require duplicate entries in multiple languages.
+- Business registration and approval.
+- Business profiles and information management.
+- Business types and categories.
+- Modular business functionality.
+- Business-specific settings and operations.
 
----
+Available modules can be determined by the business type, while additional modules can be enabled as the platform evolves.
 
-## Architectural Principles
+### 4. Centralized Customer Identity
 
-The project follows these principles:
+A customer has one platform-level identity that can be used across multiple businesses.
 
-- Separation of concerns
-- Domain-driven design principles
-- Explicit domain validation
-- Modular and extensible architecture
-- Clear separation between platform-level and business-level responsibilities
-- UUID-based entity identification
-- Maintainable package structure
-- Automated testing
+This separates personal identity from business membership and permissions.
 
-The architecture is intended to support future expansion without introducing unnecessary dependencies into the initial core.
+A user may participate in multiple businesses with different roles and permissions in each one.
 
----
+### 5. Customer Relationship Management
+
+SIXAR aims to provide a unified foundation for managing customer relationships across the platform.
+
+Planned capabilities include:
+
+- Customer interaction history.
+- Requests and offers tracking.
+- Notifications.
+- Customer engagement and loyalty features.
+- Business-specific customer relationships.
+
+## Architecture Principles
+
+The project follows several architectural principles:
+
+- **Modularity:** Business capabilities are organized into independent modules.
+- **Multi-tenancy:** Multiple businesses operate independently within a shared platform.
+- **Separation of Concerns:** User identity, business membership, permissions, and business data remain separate.
+- **Domain Independence:** Core business rules should not depend on a specific database or framework.
+- **Extensibility:** New business types, categories, and modules can be introduced without redesigning the entire platform.
+- **Localization:** Persian and English are supported as initial platform languages.
+- **Privacy Awareness:** Customer information and location data must be handled with appropriate access controls and permissions.
 
 ## Current Implementation
 
-The current implementation establishes the initial domain foundation.
+The project is currently focused on building its core domain foundation.
 
 Implemented components include:
 
-- `Business` domain model
-- `User` domain model
-- UUID-based identifiers
-- Domain validation
-- Activation state management
-- Custom domain exceptions
-- Localization infrastructure
-- Persian and English translation files
-- Automated unit tests
+- Initial User domain model.
+- Business domain model.
+- Business category and category code foundations.
+- Domain exception structure.
+- Persian and English localization infrastructure.
+- Iranian mobile phone number validation.
+- Automated tests for implemented domain components.
 
-The localization infrastructure currently supports `fa` and `en` through JSON translation files.
+Phone number validation uses the `phonenumbers` library and accepts valid Iranian mobile numbers in E.164 format.
 
-Missing translation keys raise `KeyError`; implicit fallback behavior is not used.
-
-<text>**Current test status:** 40 passing tests at the latest verified checkpoint.</text>
-
----
+The marketplace, business management workflows, reverse marketplace, and CRM capabilities are part of the planned product roadmap and are not yet fully implemented.
 
 ## Technology Stack
 
 | Technology | Purpose |
 |---|---|
-| Python 3.12+ | Core programming language |
+| Python 3.12+ | Core development language |
+| phonenumbers | International phone number parsing and validation |
 | pytest | Automated testing |
-| Ruff | Code quality and linting |
-| JSON | Localization resources |
-| Git | Version control |
+| Ruff | Linting and code formatting |
+| PostgreSQL | Planned primary database |
 
----
+The architecture is designed to keep the domain layer independent of infrastructure-specific implementations.
 
 ## Project Structure
 
 ```text
 SIXAR/
-│
+├── docs/
+│   ├── ARCHITECTURE_DECISIONS.md
+│   └── PROJECT_ROADMAP.md
 ├── src/
 │   └── sixar/
-│       ├── __init__.py
-│       ├── business.py
-│       ├── user.py
-│       ├── main.py
-│       │
 │       ├── exceptions/
-│       │   ├── __init__.py
-│       │   ├── domain.py
-│       │   └── localization.py
-│       │
-│       └── localization/
-│           ├── __init__.py
-│           ├── manager.py
-│           └── translations/
-│               ├── en.json
-│               └── fa.json
-│
+│       │   └── domain.py
+│       ├── localization/
+│       ├── validators/
+│       │   └── phone.py
+│       ├── business.py
+│       └── user.py
 ├── tests/
-│   ├── test_business.py
 │   ├── test_domain.py
-│   ├── test_manager.py
+│   ├── test_phone_validator.py
 │   └── test_user.py
-│
-├── .gitignore
 ├── pyproject.toml
 └── README.md
 ```
 
----
+The project structure will evolve as additional domain components, repositories, services, and infrastructure layers are introduced.
 
 ## Getting Started
 
@@ -153,14 +157,14 @@ SIXAR/
 ### Clone the Repository
 
 ```bash
-git clone https://github.com/sidzi-prog/SIXAR.git
+git clone git@github.com:sidzi-prog/SIXAR.git
 cd SIXAR
 ```
 
 ### Create a Virtual Environment
 
 ```bash
-python3 -m venv .venv
+python -m venv .venv
 ```
 
 Activate it:
@@ -180,7 +184,7 @@ source .venv/bin/activate
 ### Install the Project
 
 ```bash
-pip install -e ".[dev]"
+pip install -e .
 ```
 
 ### Run Tests
@@ -195,71 +199,54 @@ pytest
 ruff check .
 ```
 
----
+To format the code:
+
+```bash
+ruff format .
+```
 
 ## Roadmap
 
-Sixar is under active development. The roadmap is organized around establishing a reliable domain foundation before expanding into application-level functionality.
+SIXAR is being developed in phases to establish a reliable core before introducing larger platform capabilities.
 
-### Core Domain
+For detailed implementation steps and progress, see [PROJECT_ROADMAP.md](docs/PROJECT_ROADMAP.md).
 
-- [x] Initial Business model
-- [x] Initial User model
-- [x] Domain exception handling
-- [x] Localization infrastructure
-- [ ] BusinessCategory model
-- [ ] BusinessType model
-- [ ] BusinessTypeSuggestion model
-- [ ] Business model integration with business categories and types
+| Phase | Focus | Status |
+|---|---|---|
+| Phase 0 | Project foundation and architecture decisions | Completed |
+| Phase 1 | Core domain foundation | In Progress |
+| Phase 2 | Persistence and repositories | Planned |
+| Phase 3 | Authentication and registration | Planned |
+| Phase 4 | Business membership and access control | Planned |
+| Phase 5 | Business management foundation | Planned |
+| Phase 6 | Marketplace and discovery, including Reverse Marketplace | Planned |
+| Phase 7 | Customer Relationship Management | Planned |
+| Phase 8 | Request and Offer Lifecycle | Planned |
+| Phase 9 | Notifications and communication | Planned |
+| Phase 10 | Platform integration and expansion | Planned |
 
-### Business Management
-
-- [ ] Business membership and role management
-- [ ] Business module management
-- [ ] Module compatibility validation
-- [ ] Business profile and service management
-
-### Marketplace
-
-- [ ] Public business discovery
-- [ ] Business search and filtering
-- [ ] Location-based business discovery
-- [ ] Direct business access links
-
-### Customer Relationships
-
-- [ ] Centralized customer interaction history
-- [ ] Customer requests
-- [ ] Notification infrastructure
-- [ ] Customer relationship features
-
-### Platform Infrastructure
-
-- [ ] Authentication and authorization
-- [ ] Persistent storage
-- [ ] API layer
-- [ ] Application interfaces
-- [ ] Payment infrastructure
-- [ ] Internationalization and regional configuration
-
----
+The roadmap is subject to refinement as architectural requirements and implementation experience evolve.
 
 ## Project Status
 
-Sixar is currently in its early development stage.
+**Current Phase:** Phase 1 — Core Domain Foundation
 
-The initial domain foundation, localization infrastructure, exception handling, and automated test foundation have been established.
+**Test status:** 59 tests passing.
 
-The next development phase focuses on business categories and types, followed by their integration into the existing Business domain model.
+Current development priorities include:
 
-Features listed in the roadmap are planned and should not be considered implemented unless explicitly marked as completed.
+- Strengthening core domain models and validation.
+- Establishing consistent domain exceptions.
+- Building reusable validation components.
+- Maintaining automated test coverage.
+- Keeping architecture decisions and project documentation aligned with implementation.
 
----
+## Architecture Decisions
+
+Important architectural decisions are documented separately to preserve the reasoning behind the project's design.
+
+See [ARCHITECTURE_DECISIONS.md](docs/ARCHITECTURE_DECISIONS.md).
 
 ## License
 
-The project license has not yet been finalized.
-
----
-
-**Sixar — One Platform, Multiple Businesses, Connected Customers.**
+No open-source license has been specified yet.
