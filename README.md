@@ -1,16 +1,19 @@
 # SIXAR
 
-**SIXAR** is an Iran-first, modular, multi-tenant platform that brings together a marketplace, business management, and customer relationship capabilities in one unified ecosystem.
+**SIXAR** is an Iran-first, modular, multi-tenant platform that combines a traditional marketplace, a reverse marketplace, business management, and customer relationship capabilities in one unified ecosystem.
 
-The platform connects customers and businesses through a shared identity system, enabling customers to discover businesses, products, and services, while allowing businesses to manage their profiles, operations, and customer interactions.
+SIXAR connects customers and businesses through a shared identity system. Customers can discover businesses, products, and services, explore available offers, or publish their own requests to find suitable providers. Businesses can establish their presence, manage their operations, interact with customers, and respond to relevant customer needs.
 
-SIXAR is designed to support both traditional marketplace experiences and customer-initiated requests, creating a two-sided environment where businesses can offer products and services and customers can actively request what they need.
+Unlike platforms that rely exclusively on businesses publishing products and services, SIXAR also enables demand-driven commerce: customers describe what they need, eligible businesses submit offers, and customers compare and select the option that best fits their requirements.
+
+The platform is designed to support both goods and services across these marketplace models.
 
 ## Overview
 
-SIXAR is built around three complementary capabilities:
+SIXAR is built around four complementary capabilities:
 
-- **Marketplace:** Customers can discover businesses, products, and services through a unified marketplace.
+- **Traditional Marketplace:** Customers can discover businesses, products, and services through a unified marketplace.
+- **Reverse Marketplace:** Customers can publish requests for goods or services and receive relevant offers from eligible businesses.
 - **Business Management:** Businesses can establish their presence, manage their information, and progressively use business-specific modules.
 - **Customer Relationship Platform:** A centralized customer identity and interaction history enables consistent communication and engagement across businesses.
 
@@ -20,7 +23,7 @@ The platform follows a modular and multi-tenant architecture, allowing multiple 
 
 ### 1. Traditional Marketplace
 
-Customers can explore the marketplace to find businesses, products, and services.
+Customers can explore the marketplace to discover businesses, products, and services.
 
 Planned capabilities include:
 
@@ -32,18 +35,25 @@ Planned capabilities include:
 
 ### 2. Reverse Marketplace
 
-SIXAR also supports a customer-initiated marketplace model.
+SIXAR introduces a demand-driven marketplace in which customers can actively describe what they need instead of relying exclusively on existing business listings.
 
-Instead of only searching for existing offers, customers can publish requests describing the products or services they need.
+Customers can publish requests for either products or services. The platform then identifies relevant businesses based on request requirements and business eligibility.
 
-The platform can then:
+The planned workflow includes:
 
-- Match requests with relevant and eligible businesses.
-- Notify only businesses that meet the request's targeting criteria.
-- Allow businesses to submit offers.
-- Enable customers to compare offers and select their preferred option.
+1. **Request Creation:** Customers publish their needs, including relevant descriptions and requirements.
+2. **Business Matching:** The platform identifies businesses eligible to respond to each request.
+3. **Targeted Notifications:** Relevant businesses receive notifications without unnecessarily exposing unrelated businesses to requests.
+4. **Offer Submission:** Eligible businesses submit their proposals.
+5. **Offer Comparison:** Customers review and compare available offers.
+6. **Offer Selection:** Customers select their preferred offer.
+7. **Request Closure and History:** Requests and offers maintain their lifecycle and history.
 
-The reverse marketplace is designed from the outset to support both goods and services.
+The request and offer lifecycle is designed to account for expiration, cancellation, withdrawal, selection, and closure.
+
+Important lifecycle decisions, including the terms of a selected offer, must remain traceable to preserve the integrity of the transaction history.
+
+The reverse marketplace is a core product capability, not an extension limited to a particular business category. It is designed from the outset to support both **goods and services**.
 
 ### 3. Business Management
 
@@ -56,6 +66,7 @@ Planned capabilities include:
 - Business types and categories.
 - Modular business functionality.
 - Business-specific settings and operations.
+- Management of customer requests and submitted offers.
 
 Available modules can be determined by the business type, while additional modules can be enabled as the platform evolves.
 
@@ -74,10 +85,13 @@ SIXAR aims to provide a unified foundation for managing customer relationships a
 Planned capabilities include:
 
 - Customer interaction history.
-- Requests and offers tracking.
-- Notifications.
+- Request and offer tracking.
+- Notifications and communication.
 - Customer engagement and loyalty features.
 - Business-specific customer relationships.
+- Historical records of customer interactions across participating businesses.
+
+The CRM foundation is intended to connect traditional marketplace interactions and reverse marketplace transactions within a consistent customer experience.
 
 ## Architecture Principles
 
@@ -90,6 +104,7 @@ The project follows several architectural principles:
 - **Extensibility:** New business types, categories, and modules can be introduced without redesigning the entire platform.
 - **Localization:** Persian and English are supported as initial platform languages.
 - **Privacy Awareness:** Customer information and location data must be handled with appropriate access controls and permissions.
+- **Lifecycle Integrity:** Requests, offers, selections, and transaction-related decisions must follow explicit and traceable domain rules.
 
 ## Current Implementation
 
@@ -99,7 +114,7 @@ Implemented components include:
 
 - Initial User domain model.
 - Business domain model.
-- Business category and category code foundations.
+- Business category domain model.
 - Domain exception structure.
 - Persian and English localization infrastructure.
 - Iranian mobile phone number validation.
@@ -107,7 +122,7 @@ Implemented components include:
 
 Phone number validation uses the `phonenumbers` library and accepts valid Iranian mobile numbers in E.164 format.
 
-The marketplace, business management workflows, reverse marketplace, and CRM capabilities are part of the planned product roadmap and are not yet fully implemented.
+The traditional marketplace, reverse marketplace workflows, business management capabilities, authentication workflows, persistence, and CRM are part of the planned product roadmap and are not yet fully implemented.
 
 ## Technology Stack
 
@@ -136,11 +151,13 @@ SIXAR/
 │       ├── validators/
 │       │   └── phone.py
 │       ├── business.py
+│       ├── business_category.py
 │       └── user.py
 ├── tests/
 │   ├── test_domain.py
 │   ├── test_phone_validator.py
-│   └── test_user.py
+│   ├── test_user.py
+│   └── test_business_category.py
 ├── pyproject.toml
 └── README.md
 ```
@@ -230,8 +247,6 @@ The roadmap is subject to refinement as architectural requirements and implement
 ## Project Status
 
 **Current Phase:** Phase 1 — Core Domain Foundation
-
-**Test status:** 59 tests passing.
 
 Current development priorities include:
 

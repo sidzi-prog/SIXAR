@@ -8,10 +8,10 @@ from sixar.exceptions.domain import (
 
 
 class User:
-    def __init__(self, first_name,last_name,phone_number, language):
+    def __init__(self, first_name, last_name, phone_number, language):
         if not isinstance(first_name, str) or not first_name.strip():
             raise InvalidFirstNameError
-        if  not isinstance(last_name,str) or not last_name.strip():
+        if not isinstance(last_name, str) or not last_name.strip():
             raise InvalidLastNameError
         if language not in ("fa", "en"):
             raise InvalidUserLanguageError

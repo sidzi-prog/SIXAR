@@ -47,3 +47,21 @@ class InvalidPhoneNumberError(DomainError):
     @classmethod
     def get_code(cls):
         return "invalid_phone_number"
+
+
+class InvalidBusinessCategoryNameError(DomainError):
+    @classmethod
+    def get_code(cls):
+        return "invalid_business_category_name"
+
+
+class InvalidBusinessCategoryDescriptionError(DomainError):
+    @classmethod
+    def get_code(cls):
+        return "invalid_business_category_description"
+
+
+class InvalidBusinessCategoryIconError(DomainError):
+    @classmethod
+    def get_code(cls):
+        return "invalid_business_category_icon"
